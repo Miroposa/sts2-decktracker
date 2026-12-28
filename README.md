@@ -96,7 +96,8 @@ Es werden keine Spielstände hochgeladen.
 - Einzelne Karten, Relikte oder Gegner können noch ohne Bild oder mit unvollständigem Text erscheinen.
 - Mehrspieler-Runs werden aus dem Protokoll rekonstruiert und sind weniger vollständig als Solo-Spielstände.
 - Empfehlungen sind Hilfen für den Einstieg, keine Garantie für einen Sieg.
-- Nach einem Spielupdate können Pfade, Texte oder Erkennung angepasst werden müssen.
+- Nach einem Spielupdate erkennt der Tracker beim nächsten Start die neue Version, verwirft den Bild- und Codex-Cache und baut Katalog und Bilder neu auf.
+- Wenn die Entwickler das Format von Spielstand oder Protokoll ändern, kann die Live-Erkennung trotzdem eine Anpassung brauchen.
 
 ## Verbesserungsvorschläge
 

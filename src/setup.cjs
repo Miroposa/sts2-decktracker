@@ -5,6 +5,7 @@ const { buildCatalog, saveCatalog, loadCatalog } = require("./catalog.cjs");
 const { findGameInstall, trackerDataRoot } = require("./paths.cjs");
 const { loadCodexCards, loadCodexPotions, loadCodexRelics, loadCodexMonsters, mergeCodexIntoCatalog } = require("./codex.cjs");
 const { localImageExists } = require("./remoteImages.cjs");
+const { prepareGameData, writeGameStamp } = require("./gameUpdate.cjs");
 
 function pythonCandidates() {
   return ["python", "py", "python3"];
@@ -54,12 +55,13 @@ async function extractImages(pckPath, imageDir, onProgress) {
 async function ensureReady(options = {}) {
   const install = findGameInstall(options.gameDir);
   if (!install) {
-    throw new Error("Slay the Spire 2 wurde nicht gefunden. Bitte den Spielordner pruefen.");
+    throw new Error("Slay the Spire 2 wurde nicht gefunden. Bitte den Spielordner prüfen.");
   }
   const root = trackerDataRoot();
   const catalogPath = path.join(root, "catalog.json");
   const imageDir = path.join(root, "images");
   fs.mkdirSync(root, { recursive: true });
+  const gameData = prepareGameData(install, root);
 
   options.onProgress && options.onProgress({ phase: "catalog", message: "Kartentexte werden aus dem lokalen Spiel gelesen..." });
   let catalog = buildCatalog(install.pckPath, imageDir);
@@ -94,11 +96,14 @@ async function ensureReady(options = {}) {
     options.onProgress && options.onProgress({ phase: "codex", message: `Spire Codex offline: ${error.message}` });
   }
 
+  writeGameStamp(root, gameData.stamp);
+
   return {
     install,
     catalog: loadCatalog(catalogPath),
     imageDir,
     dataRoot: root,
+    gameUpdated: gameData.changed,
   };
 }
 

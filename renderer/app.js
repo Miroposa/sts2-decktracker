@@ -797,6 +797,7 @@ async function renderLive(live) {
     const el = document.createElement("article");
     el.className = "icon-tile";
     await fillTile(el, "relics", relic, "");
+    el.title = cardTitle(relic);
     el.onclick = () => openDetail("relics", relic);
     $("relicGrid").appendChild(el);
   }
@@ -807,6 +808,7 @@ async function renderLive(live) {
     const el = document.createElement("article");
     el.className = "icon-tile";
     await fillTile(el, "potions", potion, "");
+    el.title = cardTitle(potion);
     el.onclick = () => openDetail("potions", potion);
     $("potionGrid").appendChild(el);
   }
