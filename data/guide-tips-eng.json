@@ -1,0 +1,51 @@
+{
+  "characters": {
+    "IRONCLAD": {
+      "summary": "Trades HP for tempo and damage. Vulnerable is glue. Act 1: add damage first, then pick an engine.",
+      "beginnerRules": [
+        "Play Bash before Strikes. Vulnerable makes your starters much stronger.",
+        "By the second elite, commit to one direction and take its core cards.",
+        "Remove curses first. Strip Strikes only in exhaust or block decks.",
+        "Strong staples for most decks: Taunt, Pommel Strike, Bloodletting, Shrug It Off, Battle Trance."
+      ]
+    },
+    "SILENT": {
+      "summary": "Wins through Shivs, Poison, or Discard. The current top public line is Phantom Blades with Accuracy.",
+      "beginnerRules": [
+        "Commit early: Shivs, Poison, or Discard.",
+        "Accuracy and Phantom Blades are premium once Shivs are in the deck.",
+        "Do not skip block and draw: Footwork and Backflip keep you alive.",
+        "A scattered deck without an engine falls off late."
+      ]
+    },
+    "DEFECT": {
+      "summary": "Plays orbs, cheap cards, and Focus. Meteor + Helix Drill and the Claw line are the clearest beginner paths.",
+      "beginnerRules": [
+        "Decide early: Lightning/Dark for damage, Frost for block, or Claw for zero-cost.",
+        "Focus and orb slots often beat another mediocre attack.",
+        "Defragment and Glacier are safe foundations.",
+        "Too many expensive cards without energy or Echo loses long fights."
+      ]
+    },
+    "NECROBINDER": {
+      "summary": "Works with Osty, souls, Ethereal, and Doom. Two of those engines beat a half-built generalist deck.",
+      "beginnerRules": [
+        "Osty needs protection and cards that grow your hand.",
+        "Play Ethereal cards before they disappear.",
+        "Ultimate Strike and Mad Science are currently the strongest public line.",
+        "Do not take every summon once your engine is online."
+      ]
+    },
+    "REGENT": {
+      "summary": "Banks Stars, chains Skills, and fires big payoffs later. Monarch's Gaze and Star cards are current standouts.",
+      "beginnerRules": [
+        "Do not spend Stars carelessly. Bank for Comet, Seven Stars, or Monarch payoffs.",
+        "Skill chains need draw or the turn stalls.",
+        "Maul is also a strong damage line here.",
+        "Only take minions and tokens if a payoff card is already online."
+      ]
+    }
+  },
+  "disclaimer": "Guides summarize public community stats and beginner tips. They are suggestions, not guarantees. Your current deck, relics, and act matter more than any list.",
+  "versionLabelBundled": "Community snapshot Dec 23, 2026 for game v0.111.1"
+}

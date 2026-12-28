@@ -1,0 +1,14 @@
+node_modules/
+dist/
+release/
+release-*/
+_probe/
+%APPDATA%/
+tools/__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+saves.cjs

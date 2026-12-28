@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>STS2 Decktracker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="rail">
+        <div class="brand">
+          <div class="brand-mark">S</div>
+          <div>
+            <strong>Spire Tracker</strong>
+            <span>Slay the Spire 2</span>
+          </div>
+        </div>
+        <nav>
+          <button class="nav-btn active" data-view="live">Live-Run</button>
+          <button class="nav-btn" data-view="guides">Deckguides</button>
+          <button class="nav-btn" data-view="catalog">Kompendium</button>
+          <button class="nav-btn" data-view="history">Run-Historie</button>
+          <button class="nav-btn" data-view="stats">Charakter-Statistik</button>
+        </nav>
+        <div class="rail-foot">
+          <label class="lang-switch">
+            <span>Sprache</span>
+            <select id="languageSelect">
+              <option value="deu">Deutsch</option>
+              <option value="eng">English</option>
+            </select>
+          </label>
+          <label class="toggle">
+            <input id="alwaysOnTop" type="checkbox" />
+            Immer im Vordergrund
+          </label>
+          <p id="statusLine">Starte und lese lokale Spieldaten...</p>
+        </div>
+      </aside>
+
+      <main>
+        <section id="boot" class="boot">
+          <div class="boot-card">
+            <p class="eyebrow">Lokaler Aufbau</p>
+            <h1>Dein Tracker wird vorbereitet</h1>
+            <p id="bootMessage">Der Tracker wird vorbereitet.</p>
+            <div class="bar"><span id="bootBar"></span></div>
+          </div>
+        </section>
+
+        <section id="view-live" class="view hidden">
+          <header class="hero">
+            <div>
+              <p class="eyebrow" id="liveEyebrow">Warte auf das Spiel</p>
+              <div class="hero-title-row">
+                <h1 id="heroTitle">Noch kein aktiver Run</h1>
+                <div class="beginner-anchor">
+                  <button id="beginnerToggle" class="beginner-toggle hidden" type="button" aria-expanded="false" aria-controls="beginnerPopup">Einsteigerhilfe</button>
+                  <div id="beginnerPopup" class="beginner-popup hidden" role="dialog" aria-labelledby="beginnerPopupTitle">
+                    <div class="panel-head">
+                      <h2 id="beginnerPopupTitle">Einsteigerhilfe</h2>
+                      <button id="beginnerClose" class="beginner-close" type="button">Schließen</button>
+                    </div>
+                    <ul id="beginnerList" class="tips"></ul>
+                  </div>
+                </div>
+              </div>
+              <p id="heroText">Starte Slay the Spire 2 über Steam. Der Tracker folgt Deck, Relikten und Tränken automatisch.</p>
+            </div>
+            <div class="hero-stats" id="heroStats"></div>
+          </header>
+
+          <article id="combatPanel" class="panel combat-panel hidden">
+            <div class="combat-layout">
+              <div id="combatArt" class="combat-art"></div>
+              <div class="combat-copy">
+                <p class="eyebrow" id="combatEyebrow">Kampf</p>
+                <h2 id="combatTitle">Gegner</h2>
+                <p id="combatSummary" class="advice"></p>
+                <div id="combatNames" class="combat-names"></div>
+                <ul id="combatTactics" class="tips"></ul>
+                <div id="combatMovesRow" class="combat-moves-row hidden">
+                  <span id="combatMovesHeading">Attacken:</span>
+                  <div id="combatMoves" class="combat-moves"></div>
+                </div>
+                <div id="combatCards" class="offer-row combat-cards"></div>
+              </div>
+            </div>
+          </article>
+
+          <div class="live-grid">
+            <article class="panel offer-panel">
+              <div class="panel-head">
+                <h2>Kartenvorschlag</h2>
+                <span id="offerHint">Empfehlung erscheint, sobald drei Karten offen sind.</span>
+              </div>
+              <div id="offerSummary" class="advice"></div>
+              <div id="offerRow" class="offer-row"></div>
+              <div id="eventChoices" class="event-choices"></div>
+              <div class="manual">
+                <label>Falls die drei Karten nicht erkannt werden:</label>
+                <div class="manual-row">
+                  <input id="manualOffers" type="text" placeholder="z. B. Schmettern, Schlag, Entzuenden" />
+                  <button id="manualApply">Empfehlen</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="inventory">
+            <article class="panel" id="inventoryDeck">
+              <div class="panel-head"><h2>Deck</h2><span id="deckCount"></span></div>
+              <div id="deckGrid" class="card-grid"></div>
+            </article>
+            <article class="panel side-stack">
+              <div id="inventoryRelics">
+                <div class="panel-head"><h2>Relikte</h2></div>
+                <div id="relicGrid" class="icon-grid"></div>
+              </div>
+              <div id="inventoryPotions">
+                <div class="panel-head"><h2>Tränke</h2></div>
+                <div id="potionGrid" class="icon-grid"></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="view-stats" class="view hidden">
+          <header class="hero compact">
+            <div>
+              <p class="eyebrow">Lokaler Spielstand</p>
+              <h1>Charakter-Statistik</h1>
+              <p id="statsLead">Siege, Spielzeit und Bestwerte aus deinem lokalen Spielstand.</p>
+            </div>
+          </header>
+          <div id="statsOverview" class="stats-overview"></div>
+          <div id="statsChars" class="stats-char-grid"></div>
+          <div class="stats-split">
+            <article class="panel">
+              <div class="panel-head"><h2>Oft genommene Karten</h2></div>
+              <div id="statsCards" class="stats-list"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-head"><h2>Schwierigste Kämpfe</h2></div>
+              <div id="statsEncounters" class="stats-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="view-history" class="view hidden">
+          <header class="hero compact">
+            <div>
+              <p class="eyebrow">Abgeschlossene Runs</p>
+              <h1>Run-Historie</h1>
+              <p id="historyLead">Klicke einen Run an, um Deck und Relikte zu sehen.</p>
+            </div>
+          </header>
+          <div class="chip-row" id="historyFilters"></div>
+          <div id="historyList" class="history-list"></div>
+        </section>
+
+        <section id="view-guides" class="view hidden">
+          <header class="hero compact">
+            <div>
+              <p class="eyebrow">Aktuelle Linien</p>
+              <h1>Deckguides für jeden Charakter</h1>
+              <p id="guideDisclaimer"></p>
+            </div>
+          </header>
+          <div id="guideChars" class="chip-row"></div>
+          <div id="guideList" class="guide-list"></div>
+        </section>
+
+        <section id="view-catalog" class="view hidden">
+          <header class="hero compact">
+            <div>
+              <p class="eyebrow">Lokales Archiv</p>
+              <h1>Karten, Relikte, Tränke und Bestiarium</h1>
+              <p id="catalogLead">Alle Karten aus deiner Installation. Klicke eine Karte an, um sie ganz zu sehen.</p>
+            </div>
+          </header>
+          <div class="catalog-tools">
+            <input id="catalogSearch" type="search" placeholder="Suche nach Name oder Text" />
+            <div class="chip-row" id="catalogFilters"></div>
+          </div>
+          <div id="catalogGrid" class="card-grid catalog"></div>
+        </section>
+      </main>
+    </div>
+    <div id="detailOverlay" class="detail-overlay hidden" role="dialog" aria-modal="true">
+      <article class="detail-card">
+        <button id="detailClose" class="detail-close" type="button">Schließen</button>
+        <div id="detailArt" class="detail-art"></div>
+        <div class="detail-copy">
+          <p class="eyebrow" id="detailKind"></p>
+          <h2 id="detailTitle"></h2>
+          <p id="detailText"></p>
+        </div>
+      </article>
+    </div>
+    <div id="guideOverlay" class="detail-overlay hidden" role="dialog" aria-modal="true">
+      <article class="guide-detail-card">
+        <button id="guideClose" class="detail-close" type="button">Schließen</button>
+        <div class="guide-detail-copy">
+          <p class="eyebrow">Beispiel-Deck</p>
+          <h2 id="guideTitle"></h2>
+          <div id="guideMeta" class="guide-meta"></div>
+          <p id="guidePlan"></p>
+          <p id="guideRunMeta" class="muted"></p>
+        </div>
+        <div id="guideDeckGrid" class="card-grid guide-deck"></div>
+      </article>
+    </div>
+    <div id="historyOverlay" class="detail-overlay hidden" role="dialog" aria-modal="true">
+      <article class="guide-detail-card">
+        <button id="historyClose" class="detail-close" type="button">Schließen</button>
+        <div class="guide-detail-copy">
+          <p class="eyebrow" id="historyDetailEyebrow">Run</p>
+          <h2 id="historyDetailTitle"></h2>
+          <div id="historyDetailMeta" class="guide-meta"></div>
+          <p id="historyDetailText"></p>
+        </div>
+        <div id="historyDetailBody"></div>
+      </article>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

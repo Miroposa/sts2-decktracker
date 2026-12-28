@@ -1,0 +1,56 @@
+{
+  "name": "sts2-decktracker",
+  "version": "1.0.0",
+  "description": "Lokaler Live-Decktracker für Slay the Spire 2",
+  "main": "electron/main.cjs",
+  "author": "STS2 Decktracker",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable dir",
+    "pack": "electron-builder --win dir"
+  },
+  "build": {
+    "appId": "local.sts2.decktracker",
+    "productName": "STS2 Decktracker",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "src/**/*",
+      "renderer/**/*",
+      "data/**/*",
+      "tools/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "tools/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "STS2-Decktracker-${version}-portable.exe"
+    },
+    "portable": {
+      "artifactName": "STS2-Decktracker.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "^37.2.0",
+    "electron-builder": "^26.0.12"
+  }
+}

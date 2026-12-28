@@ -1,0 +1,254 @@
+{
+  "versionLabel": "Community-Stand 23. Dezember 2026, lokal fuer Spielversion v0.111.1",
+  "disclaimer": "Die Guides fassen oeffentliche Community-Auswertungen und Einsteigerhilfen zusammen. Sie sind Empfehlungen, keine Garantie. Dein aktuelles Deck, Relikte und der Akt bleiben wichtiger als jede allgemeine Liste.",
+  "characters": {
+    "IRONCLAD": {
+      "title": "Der Eiserne",
+      "summary": "Tauscht Lebenspunkte gegen Tempo und Schaden. Verwundbar ist der Klebstoff. In Akt 1 zuerst Schaden nehmen, dann eine Engine festlegen.",
+      "beginnerRules": [
+        "Schmettern zuerst spielen, danach Schlaege. Verwundbar macht die Startkarten deutlich staerker.",
+        "Bis zum zweiten Elite eine Richtung waehlen und deren Kernkarten nehmen.",
+        "Flueche zuerst entfernen. Schlaege nur in Erschoepfungs- oder Blockdecks abbauen.",
+        "Gute Kleber fuer fast jedes Deck: Verspotten, Knaufschlag, Aderlass, Nimm's gelassen, Kampftrance."
+      ],
+      "builds": [
+        {
+          "id": "ironclad-maul",
+          "name": "Zerfleischen + Ultimativer Schlag",
+          "tier": "S",
+          "winRate": "63% in v0.111.1",
+          "plan": "Hoher direkter Schaden mit spaeter Skalierung. Nimm die Kernkarten, sobald sie auftauchen, und halte das Deck auf einer klaren Angriffslinie.",
+          "core": ["MAUL", "ULTIMATE_STRIKE", "MAD_SCIENCE"],
+          "support": ["POMMEL_STRIKE", "TAUNT", "OFFERING", "BLOODLETTING"],
+          "relics": ["STRIKE_DUMMY", "PAPER_PHROG"]
+        },
+        {
+          "id": "ironclad-exhaust",
+          "name": "Schmerzfrei + Feuer schueren",
+          "tier": "S",
+          "winRate": "57% in v0.111.1",
+          "plan": "Erschoepfe tote Karten und verwandle das in Block oder Nachziehen. Hier duerfen Schlaege weg.",
+          "core": ["FEEL_NO_PAIN", "STOKE", "DARK_EMBRACE", "TRUE_GRIT", "BURNING_PACT"],
+          "support": ["HOWL_FROM_BEYOND", "PACTS_END", "SHRUG_IT_OFF"],
+          "relics": ["CHARONS_ASHES"]
+        },
+        {
+          "id": "ironclad-strikes",
+          "name": "Perfekter Schlag",
+          "tier": "A",
+          "winRate": "zuverlaessig fuer Einsteiger",
+          "plan": "Behalte Schlaege, nimm Perfekter Schlag und Knaufschlag. Einfach zu spielen und stark in Akt 1.",
+          "core": ["PERFECTED_STRIKE", "POMMEL_STRIKE", "TAUNT", "TWIN_STRIKE"],
+          "support": ["BLOODLETTING", "INFLAME"],
+          "relics": ["STRIKE_DUMMY"]
+        },
+        {
+          "id": "ironclad-vulnerable",
+          "name": "Verwundbar + Dominieren",
+          "tier": "A",
+          "winRate": "stark mit fruehem Dominieren",
+          "plan": "Stapele Verwundbar und verwandle es in Staerke und billigen Schaden.",
+          "core": ["DOMINATE", "CRUELTY", "TAUNT", "BULLY"],
+          "support": ["TWIN_STRIKE", "INFLAME"],
+          "relics": ["PAPER_PHROG", "VAJRA"]
+        },
+        {
+          "id": "ironclad-block",
+          "name": "Standfest + Bodyslam",
+          "tier": "B",
+          "winRate": "sicher, wenn Blockkarten kommen",
+          "plan": "Baue viel Block und mache daraus Schaden. Defends behalten.",
+          "core": ["UNMOVABLE", "BODY_SLAM", "IMPERVIOUS", "BARRICADE"],
+          "support": ["SHRUG_IT_OFF", "TAUNT"],
+          "relics": ["ANCHOR", "HORN_CLEAT"]
+        }
+      ]
+    },
+    "SILENT": {
+      "title": "Die Stille",
+      "summary": "Gewinnt ueber Messer, Gift oder Abwerfen. Die aktuell staerkste oeffentliche Linie ist Phantomklingen mit Genauigkeit.",
+      "beginnerRules": [
+        "Nimm frueh eine klare Richtung: Messer, Gift oder Abwerfen.",
+        "Genauigkeit und Phantomklingen sind Premium, sobald Messer im Deck sind.",
+        "Block und Nachziehen nicht vergessen: Beinarbeit und Rueckwaertssalto halten dich am Leben.",
+        "Ein zu buntes Deck ohne Engine verliert spaet."
+      ],
+      "builds": [
+        {
+          "id": "silent-shiv",
+          "name": "Phantomklingen + Genauigkeit",
+          "tier": "S",
+          "winRate": "70% in v0.111.1",
+          "plan": "Erzeuge viele Messer und skaliere sie mit Genauigkeit. Messerfalle und Messertanz fuettern die Engine.",
+          "core": ["PHANTOM_BLADES", "ACCURACY", "KNIFE_TRAP", "BLADE_DANCE"],
+          "support": ["INFINITE_BLADES", "CLOAK_AND_DAGGER", "FOOTWORK"],
+          "relics": ["KUNAI", "SHURIKEN"]
+        },
+        {
+          "id": "silent-maul",
+          "name": "Zerfleischen + Ultimativer Schlag",
+          "tier": "S",
+          "winRate": "63% in v0.111.1",
+          "plan": "Direkter Schaden, falls die Messerlinie nicht kommt. Trotzdem Block und Nachziehen mitnehmen.",
+          "core": ["MAUL", "ULTIMATE_STRIKE", "MAD_SCIENCE"],
+          "support": ["BACKFLIP", "FOOTWORK", "LEG_SWEEP"],
+          "relics": []
+        },
+        {
+          "id": "silent-poison",
+          "name": "Gift",
+          "tier": "A",
+          "winRate": "stabil gegen Bosse",
+          "plan": "Gift stapeln und mit Katalysator oder Beschleuniger abschliessen. Ueberleben, bis das Gift arbeitet.",
+          "core": ["NOXIOUS_FUMES", "DEADLY_POISON", "CATALYST", "BOUNCING_FLASK"],
+          "support": ["FOOTWORK", "BACKFLIP", "LEG_SWEEP"],
+          "relics": ["SNECKO_SKULL", "TWISTED_FUNNEL"]
+        },
+        {
+          "id": "silent-discard",
+          "name": "Abwerfen / Hinterhalt",
+          "tier": "A",
+          "winRate": "stark mit Vorbereitung",
+          "plan": "Wirf Karten ab, um Hinterhalt, Kalkuel und Reflex auszuloesen.",
+          "core": ["PREPARED", "TACTICIAN", "REFLEX", "EVISCERATE"],
+          "support": ["ACROBATICS", "CALCULATED_GAMBLE", "TOOLS_OF_THE_TRADE"],
+          "relics": ["TINGSHA", "TOUGH_BANDAGES"]
+        }
+      ]
+    },
+    "DEFECT": {
+      "title": "Das Defekte",
+      "summary": "Spielt Orbs, guenstige Karten und Fokus. Meteor plus Spiralbohrer und die Krallen-Linie sind die klarsten Einsteigerpfade.",
+      "beginnerRules": [
+        "Frueh entscheiden: Blitz/Dunkel fuer Schaden, Frost fuer Block, oder Kralle fuer Nullkosten.",
+        "Fokus und Orb-Slots sind oft besser als ein weiterer mittelmaessiger Angriff.",
+        "Defragmentieren und Gletscher sind sichere Grundlagen.",
+        "Zu viele teure Karten ohne Energie oder Echo verlieren lange Kaempfe."
+      ],
+      "builds": [
+        {
+          "id": "defect-meteor",
+          "name": "Meteorschlag + Spiralbohrer",
+          "tier": "S",
+          "winRate": "47% in v0.111.1",
+          "plan": "Grosse Energiezuege und Orb-Druck. Nimm die Kernkarten und halte genug Frost, um die langsamen Zuege zu ueberleben.",
+          "core": ["METEOR_STRIKE", "HELIX_DRILL", "TRASH_TO_TREASURE"],
+          "support": ["DEFRAGMENT", "GLACIER", "COOLHEADED"],
+          "relics": ["DATA_DISK"]
+        },
+        {
+          "id": "defect-claw",
+          "name": "Kralle + Ausschlachten",
+          "tier": "A",
+          "winRate": "40% in v0.111.1",
+          "plan": "Viele Nullkosten-Karten, Kralle waechst mit jedem Einsatz. Alles fuer einen holt die Kralle zurueck.",
+          "core": ["CLAW", "SCRAPE", "ALL_FOR_ONE", "GO_FOR_THE_EYES"],
+          "support": ["BEAM_CELL", "STEAM_BARRIER", "OVERCLOCK"],
+          "relics": []
+        },
+        {
+          "id": "defect-frost",
+          "name": "Frost + Fokus",
+          "tier": "A",
+          "winRate": "sicher fuer Einsteiger",
+          "plan": "Frost-Orbs und Fokus erzeugen jeden Zug Block. Danach mit Blitz oder Dunkel Schaden machen.",
+          "core": ["GLACIER", "DEFRAGMENT", "COOLHEADED", "CONSUME"],
+          "support": ["COMPILE_DRIVER", "BOOT_SEQUENCE", "CHARGE_BATTERY"],
+          "relics": ["DATA_DISK", "GOLD_PLATED_CABLES"]
+        }
+      ]
+    },
+    "NECROBINDER": {
+      "title": "Die Totenbinderin",
+      "summary": "Arbeitet mit Osty, Seelen, Aetherisch und Verderben. Zwei dieser Motoren zusammen sind staerker als ein halbes Allround-Deck.",
+      "beginnerRules": [
+        "Osty braucht Schutz und Karten, die die Hand staerken.",
+        "Aetherische Karten vor dem Verschwinden spielen.",
+        "Ultimativer Schlag und Verrueckte Forschung sind aktuell die staerkste oeffentliche Linie.",
+        "Nicht jede Beschwoerung nehmen, wenn der Motor schon steht."
+      ],
+      "builds": [
+        {
+          "id": "necro-ultimate",
+          "name": "Ultimativer Schlag + Verrueckte Forschung",
+          "tier": "S",
+          "winRate": "58% in v0.111.1",
+          "plan": "Direkter Schaden plus Skalierung. Schrei der Banshee als spaeter Abschluss.",
+          "core": ["ULTIMATE_STRIKE", "MAD_SCIENCE", "BANSHEES_CRY"],
+          "support": ["SHROUD", "DEFEND_NECROBINDER"],
+          "relics": []
+        },
+        {
+          "id": "necro-shroud",
+          "name": "Leichentuch + Schwelle zum Tod",
+          "tier": "S",
+          "winRate": "62% in v0.111.1",
+          "plan": "Kontrolliere den Kampf ueber Leichentuch und schliesse mit Schwelle zum Tod ab.",
+          "core": ["SHROUD", "DEATHS_DOOR", "NO_ESCAPE"],
+          "support": ["BANSHEES_CRY"],
+          "relics": []
+        },
+        {
+          "id": "necro-osty",
+          "name": "Osty / Ausquetschen",
+          "tier": "A",
+          "winRate": "55% in v0.111.1",
+          "plan": "Staerke Osty und lass die Hand mitarbeiten. Ausquetschen und Rasseln sind die sichtbaren Kernkarten.",
+          "core": ["SQUEEZE", "RATTLE", "CALCIFY", "NECRO_MASTERY"],
+          "support": ["PROTECTOR", "REANIMATE"],
+          "relics": ["BONE_FLUTE"]
+        }
+      ]
+    },
+    "REGENT": {
+      "title": "Der Regent",
+      "summary": "Sammelt Sterne, verkettet Fertigkeiten und setzt spaet grosse Effekte. Blick des Monarchen und Sternenkarten sind die aktuellen Spitzen.",
+      "beginnerRules": [
+        "Sterne nicht sinnlos ausgeben. Bank sie fuer Komet, Siebengestirn oder den Monarchen.",
+        "Fertigkeitsketten brauchen Nachziehen, sonst stockt der Zug.",
+        "Zerfleischen bleibt auch hier eine starke Schadenslinie.",
+        "Diener und erzeugte Karten nur nehmen, wenn eine Payoff-Karte schon da ist."
+      ],
+      "builds": [
+        {
+          "id": "regent-gaze",
+          "name": "Zerfleischen + Blick des Monarchen",
+          "tier": "S",
+          "winRate": "47% in v0.111.1",
+          "plan": "Direkter Schaden plus monarchische Skalierung. Verrueckte Forschung als dritte Saeule.",
+          "core": ["MAUL", "MONARCHS_GAZE", "MAD_SCIENCE"],
+          "support": ["ULTIMATE_STRIKE"],
+          "relics": []
+        },
+        {
+          "id": "regent-stars",
+          "name": "Sternenkind + Komet",
+          "tier": "A",
+          "winRate": "46% in v0.111.1",
+          "plan": "Sterne sammeln und in grosse Sternenkarten umsetzen.",
+          "core": ["MAD_SCIENCE", "CHILD_OF_THE_STARS", "COMET", "SEVEN_STARS"],
+          "support": ["BIG_BANG"],
+          "relics": ["LUNAR_PASTRY"]
+        },
+        {
+          "id": "regent-sword",
+          "name": "Schwertmeister + Parieren",
+          "tier": "A",
+          "winRate": "44% in v0.111.1",
+          "plan": "Klinge und Parade als stabile Kampfengine. Gut, wenn die Sternenkarten ausbleiben.",
+          "core": ["SWORD_SAGE", "PARRY", "SUMMON_FORTH"],
+          "support": ["MAUL"],
+          "relics": []
+        }
+      ]
+    }
+  },
+  "staples": {
+    "IRONCLAD": ["TAUNT", "POMMEL_STRIKE", "BLOODLETTING", "SHRUG_IT_OFF", "BATTLE_TRANCE", "OFFERING", "INFLAME", "UPPERCUT", "FEEL_NO_PAIN"],
+    "SILENT": ["BACKFLIP", "FOOTWORK", "LEG_SWEEP", "DAGGER_THROW", "BLADE_DANCE", "DEADLY_POISON", "ACROBATICS"],
+    "DEFECT": ["GLACIER", "DEFRAGMENT", "COOLHEADED", "BALL_LIGHTNING", "COLD_SNAP", "COMPILE_DRIVER", "CHARGE_BATTERY"],
+    "NECROBINDER": ["SHROUD", "SQUEEZE", "PROTECTOR", "DEFEND_NECROBINDER"],
+    "REGENT": ["MAUL", "PARRY", "BIG_BANG", "CHILD_OF_THE_STARS"]
+  },
+  "skipHints": ["CURSE", "STATUS", "ASCENDERS_BANE", "INJURY", "CLUMSY", "DECAY", "DOUBT", "SHAME", "REGRET", "PAIN", "PARASITE", "WRITHE", "NECRONOMICURSE", "PRIDE"]
+}
